@@ -1,23 +1,17 @@
-{
-  "env": {
-    "mocha": true,
-    "node": true
-  },
-  "globals": {},
-  "extends": "eslint:recommended",
+const js = require('@eslint/js');
+const globals = require('globals');
 
-  // Stop ESLint from looking for a configuration file in parent folders
-  "root": true,
-
-  "parser": "babel-eslint",
-  "parserOptions": {
-    "ecmaVersion": 8,
-    "sourceType": "script",
-    "ecmaFeatures": {
-      "experimentalObjectRestSpread": true
-    }
-  },
-  "rules": {
+module.exports = [
+  js.configs.recommended,
+  {
+    files: ['index.js', 'test.js'],
+    languageOptions: {
+      ecmaVersion: 2018,
+      sourceType: 'commonjs',
+      globals: globals.node
+    },
+    rules: {
+    "no-unused-vars": ["error", { "caughtErrors": "none" }],
     "block-scoped-var": 2,
     "complexity": [
       1,
@@ -184,4 +178,5 @@
     "space-unary-ops": 0,
     "spaced-comment": [1, "always", { "line": { "exceptions": ["-"] } }]
   }
-}
+  }
+];
